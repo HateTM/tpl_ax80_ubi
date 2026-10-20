@@ -115,7 +115,7 @@ static void rtl838x_traffic_disable(int source, int dest)
 }
 
 /* Enables or disables the EEE/EEEP capability of a port */
-static void rtldsa_838x_set_mac_eee(struct rtl838x_switch_priv *priv, int port, bool enable)
+static void rtldsa_838x_set_mac_eee(struct otto_dsa_priv *priv, int port, bool enable)
 {
 	u32 v;
 
@@ -140,7 +140,7 @@ static void rtldsa_838x_set_mac_eee(struct rtl838x_switch_priv *priv, int port, 
 	priv->ports[port].eee_enabled = enable;
 }
 
-static void rtl838x_init_eee(struct rtl838x_switch_priv *priv, bool enable)
+static void rtl838x_init_eee(struct otto_dsa_priv *priv, bool enable)
 {
 	pr_debug("Setting up EEE, state: %d\n", enable);
 	sw_w32_mask(0x4, 0, RTL838X_SMI_GLB_CTRL);
@@ -211,6 +211,7 @@ const struct rtldsa_config rtldsa_838x_cfg = {
 	.stat_init = otto_stats_838x_init,
 	.stat_port_std_mib = RTL838X_STAT_PORT_STD_MIB,
 	.mib_desc = &otto_stats_838x_mib_desc,
+	.drop_desc = &otto_stats_838x_drop_desc,
 	.stat_counters_lock = otto_stats_counters_lock_register,
 	.stat_counters_unlock = otto_stats_counters_unlock_register,
 	.stat_update_counters_atomically = otto_stats_update_counters_atomically,
@@ -294,9 +295,9 @@ const struct rtldsa_config rtldsa_838x_cfg = {
 	.packet_cntr_read = otto_stats_838x_packet_cntr_read,
 	.packet_cntr_clear = otto_stats_838x_packet_cntr_clear,
 	.set_receive_management_action = rtl838x_set_receive_management_action,
-	.get_egress_rate = rtldsa_838x_get_egress_rate,
-	.set_egress_rate = rtldsa_838x_set_egress_rate,
-	.qos_init = rtldsa_838x_qos_init,
+	.get_egress_rate = otto_qos_838x_get_egress_rate,
+	.set_egress_rate = otto_qos_838x_set_egress_rate,
+	.qos_init = otto_qos_838x_init,
 	.lag_set_distribution_algorithm = otto_lag_838x_set_distribution_algorithm,
 	.lag_set_port_members = otto_lag_838x_set_port_members,
 	.lag_setup_algomask = otto_lag_83xx_setup_algomask,
